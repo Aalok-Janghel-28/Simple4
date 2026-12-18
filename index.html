@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta
+    name="description"
+    content="Dil se ek sacha sorry — apna ego chhod kar sirf tumhari ahmiyat samajhne ke liye."
+  />
+  <meta name="theme-color" content="#07070b" />
+  <title>Ego Khatam — Dil Se Sorry</title>
+
+  <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (UI/Headings), Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Remove no-js class early to avoid FOUC -->
+  <script>
+    document.documentElement.classList.remove('no-js');
+  </script>
+</head>
+<body class="is-preloading">
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a class="skip-link" href="#main-content">Seedha main content par jaao</a>
+
+  <!-- =======================================================================
+       1. PRELOADER & "EGO" SHATTER ENTRY
+       ======================================================================= -->
+  <div
+    id="preloader"
+    class="preloader"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Intro animation: ego chhod kar maafi maangna"
+  >
+    <div class="preloader__backdrop" aria-hidden="true"></div>
+
+    <div class="preloader__stage">
+      <p class="preloader__kicker" id="preloader-kicker">Abhi tak ego pakad kar rakha tha...</p>
+
+      <!-- EGO Shatter Container (shards & cracks hydrated cleanly via animations.js) -->
+      <div class="ego-stage" id="ego-stage" aria-label="EGO">
+        <span class="ego-solid" id="ego-solid" aria-hidden="true">EGO</span>
+        <div class="ego-shards" id="ego-shards" aria-hidden="true"></div>
+        <svg
+          class="ego-cracks"
+          id="ego-cracks"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+      </div>
+
+      <p class="preloader__sub" id="preloader-sub">
+        Isse tod raha hoon, taaki dil ki baat bina kisi akad ke bol sakoon.
+      </p>
+
+      <button
+        type="button"
+        class="preloader__skip"
+        id="preloader-skip"
+        aria-label="Intro animation skip karo"
+      >
+        Intro Skip Karo
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       2. STICKY GLASSMORPHIC NAVIGATION BAR
+       ======================================================================= -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary Navigation">
+      <a href="#hero" class="nav__brand" data-scroll-to="#hero">
+        <span class="nav__dot" aria-hidden="true"></span>
+        <span>BinaFilter.</span>
+      </a>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#realizations" class="nav__link" data-scroll-to="#realizations">Ego Chhoda</a></li>
+        <li><a href="#reflections" class="nav__link" data-scroll-to="#reflections">Dil Ki Baatein</a></li>
+        <li><a href="#reply" class="nav__link" data-scroll-to="#reply">Tumhara Jawab</a></li>
+        <li><a href="#final-apology" class="nav__link" data-scroll-to="#final-apology">Dil Se Sorry</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button
+          type="button"
+          class="btn-replay"
+          id="replay-shatter-btn"
+          title="EGO shatter intro firse dekho"
+        >
+          <span class="btn-replay__icon" aria-hidden="true">&#10022;</span>
+          <span>Firse Dekho</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav__toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Navigation menu kholo"
+        >
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <ul class="mobile-drawer__list">
+        <li><a href="#realizations" class="mobile-drawer__link" data-scroll-to="#realizations">Ego Chhoda</a></li>
+        <li><a href="#reflections" class="mobile-drawer__link" data-scroll-to="#reflections">Dil Ki Baatein</a></li>
+        <li><a href="#reply" class="mobile-drawer__link" data-scroll-to="#reply">Tumhara Jawab</a></li>
+        <li><a href="#final-apology" class="mobile-drawer__link" data-scroll-to="#final-apology">Dil Se Sorry</a></li>
+      </ul>
+      <button type="button" class="btn btn--ghost mobile-drawer__replay" id="mobile-replay-btn">
+        "EGO" Shatter Firse Dekho
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         3. HERO SECTION
+         ===================================================================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <!-- Ambient GPU-animated background orbs with parallax depth -->
+      <div class="hero__ambient" aria-hidden="true">
+        <div class="orb orb--rose" data-parallax="0.18"></div>
+        <div class="orb orb--amber" data-parallax="-0.14"></div>
+        <div class="orb orb--indigo" data-parallax="0.1"></div>
+        <div class="hero__grid-mask"></div>
+      </div>
+
+      <div class="container hero__container">
+        <div class="hero__badge hero-reveal">
+          <span class="hero__badge-pulse" aria-hidden="true"></span>
+          <span>Ab beech mein koi ego nahi hai</span>
+        </div>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line-wrap"><span class="hero__line hero-reveal">Maine apne ego ko</span></span>
+          <span class="hero__line-wrap"><span class="hero__line hero-reveal">tumse zyada bada</span></span>
+          <span class="hero__line-wrap">
+            <span class="hero__line hero-reveal text-gradient">samajh liya tha, galti meri thi.</span>
+          </span>
+        </h1>
+
+        <p class="hero__subtitle hero-reveal">
+          Tum meri zidd, meri chuppi, ya mere attitude ko deserve nahi karte the. Maine apni
+          image bachane ke chakkar mein hamare rishte ko hurt kiya. Ye chhota sa page sirf ek baat
+          kehne ke liye banaya hai:
+          <strong>Meri galti thi, aur main dil se sorry bol raha hoon.</strong>
+        </p>
+
+        <div class="hero__cta-group hero-reveal">
+          <a
+            href="#realizations"
+            class="btn btn--primary magnetic-btn"
+            data-scroll-to="#realizations"
+            data-magnetic
+          >
+            <span class="magnetic-btn__inner">
+              <span>Dil Ki Baat Padho</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M5 12H19M19 12L13 6M19 12L13 18"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+
+          <a href="#reply" class="btn btn--ghost" data-scroll-to="#reply">
+            Apna Jawab Likho
+          </a>
+        </div>
+
+        <div class="hero__scroll-cue hero-reveal" aria-hidden="true">
+          <span class="hero__scroll-line"></span>
+          <span>Aaram se scroll karo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. REALIZATIONS / PROMISES GRID (Tilt + Glow + Staggered Reveal)
+         ===================================================================== -->
+    <section class="section realizations" id="realizations" aria-labelledby="realizations-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__eyebrow">01 / Jo Cheezein Main Chhod Raha Hoon</span>
+          <h2 class="section__title" id="realizations-title">
+            Ego ke chaar tukde jo maine ye likhne se pehle tod diye.
+          </h2>
+          <p class="section__lead">
+            Sirf "sorry" bolna kaafi nahi hota jab tak insaan ko apni galti ka ehsaas na ho. Ye wo
+            sab hai jo main aaj yahin chhod raha hoon — bina kisi bahane ke.
+          </p>
+        </header>
+
+        <div class="cards-grid" id="cards-grid">
+          <article class="glow-card" data-tilt>
+            <div class="glow-card__spotlight" aria-hidden="true"></div>
+            <div class="glow-card__content">
+              <span class="glow-card__index">01</span>
+              <h3 class="glow-card__title">Har Baar Sahi Banne Ki Zidd</h3>
+              <p class="glow-card__text">
+                Tumse behas jeet kar bhi main haar hi jaata hoon. Main apni baat prove karne mein
+                laga raha aur ye nahi dekha ki us pal tum kitna hurt feel kar rahe the.
+              </p>
+              <span class="glow-card__tag">Ab se: Pehle tumhari feeling</span>
+            </div>
+          </article>
+
+          <article class="glow-card" data-tilt>
+            <div class="glow-card__spotlight" aria-hidden="true"></div>
+            <div class="glow-card__content">
+              <span class="glow-card__index">02</span>
+              <h3 class="glow-card__title">Chup Ho Kar Door Ho Jaana</h3>
+              <p class="glow-card__text">
+                Gussa aa kar chup ho jaana aur ye expect karna ki pehle tum message karo — ye bilkul
+                galat tha. Tumhe saath aur sachai milni chahiye thi, doori nahi.
+              </p>
+              <span class="glow-card__tag">Ab se: Khul kar baat karna</span>
+            </div>
+          </article>
+
+          <article class="glow-card" data-tilt>
+            <div class="glow-card__spotlight" aria-hidden="true"></div>
+            <div class="glow-card__content">
+              <span class="glow-card__index">03</span>
+              <h3 class="glow-card__title">Bahane Aur Safaiyan Dena</h3>
+              <p class="glow-card__text">
+                Chahe mera intention galat na raha ho, par meri wajah se tumhara dil dukha. Main koi
+                "lekin" ya "par" nahi bolunga — poori galti meri hai.
+              </p>
+              <span class="glow-card__tag">Ab se: Poori zimmedari</span>
+            </div>
+          </article>
+
+          <article class="glow-card" data-tilt>
+            <div class="glow-card__spotlight" aria-hidden="true"></div>
+            <div class="glow-card__content">
+              <span class="glow-card__index">04</span>
+              <h3 class="glow-card__title">Tumhe For Granted Lena</h3>
+              <p class="glow-card__text">
+                Tumhara meri life mein hona, tumhara patience, hamare inside jokes — ye sab bahut
+                khaas hai. Ab kabhi aisa behave nahi karunga jaise tumhari care ki kadar nahi.
+              </p>
+              <span class="glow-card__tag">Ab se: Har din shukriya aur care</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. INTERACTIVE SHOWCASE (Filterable + ScrollTrigger Horizontal Scroll)
+         ===================================================================== -->
+    <section class="section showcase" id="reflections" aria-labelledby="reflections-title">
+      <div class="container showcase__header-wrap">
+        <header class="section__header section__header--row">
+          <div>
+            <span class="section__eyebrow">02 / Hamare Beech Ki Baat</span>
+            <h2 class="section__title" id="reflections-title">
+              Wo baatein jo ab tak dil mein ruki thin.
+            </h2>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="filter-bar" role="tablist" aria-label="Notes filter karo">
+            <button
+              type="button"
+              class="filter-btn is-active"
+              data-filter="all"
+              role="tab"
+              aria-selected="true"
+            >
+              Sab Notes
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="fault"
+              role="tab"
+              aria-selected="false"
+            >
+              Meri Galti
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="value"
+              role="tab"
+              aria-selected="false"
+            >
+              Tumhari Ahmiyat
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="promise"
+              role="tab"
+              aria-selected="false"
+            >
+              Aage Ka Vaada
+            </button>
+          </div>
+        </header>
+      </div>
+
+      <!-- Horizontal Scroll Pin Viewport (Native Snap Swipe on Mobile -> ScrollTrigger Pin on Desktop) -->
+      <div class="container">
+        <p class="showcase__swipe-hint" aria-hidden="true">Side mein swipe karo &rarr;</p>
+      </div>
+      <div class="showcase__pin" id="showcase-pin">
+        <div class="showcase__track" id="showcase-track">
+          <article class="story-card" data-category="fault">
+            <span class="story-card__pill">Meri Galti</span>
+            <h3 class="story-card__title">Maine sunne ki jagah react kiya.</h3>
+            <p class="story-card__body">
+              Jab tum mujhe apni feeling samjha rahe the, mere ego ne usse shikayat samajh liya —
+              ye nahi dekha ki mera sabse khaas insaan bas sunna chahta tha.
+            </p>
+            <div class="story-card__footer">Chapter 01 &mdash; Ehsaas</div>
+          </article>
+
+          <article class="story-card" data-category="value">
+            <span class="story-card__pill">Tumhari Ahmiyat</span>
+            <h3 class="story-card__title">Tum mera sukoon ho.</h3>
+            <p class="story-card__body">
+              Din kitna bhi bura ya stressful kyun na ho, tumse baat karke sab shaant ho jaata hai.
+              Apni akad ki wajah se us sukoon ko khone ka darr bahut bura lagta hai.
+            </p>
+            <div class="story-card__footer">Chapter 02 &mdash; Kadar</div>
+          </article>
+
+          <article class="story-card" data-category="fault">
+            <span class="story-card__pill">Meri Galti</span>
+            <h3 class="story-card__title">Maafi maangne mein bahut der kar di.</h3>
+            <p class="story-card__body">
+              Jitne ghante maine overthinking aur ego mein barbaad kiye, utni der tumhe wo clarity
+              aur care nahi mili jo tumhe turant milni chahiye thi.
+            </p>
+            <div class="story-card__footer">Chapter 03 &mdash; Sachai</div>
+          </article>
+
+          <article class="story-card" data-category="value">
+            <span class="story-card__pill">Tumhari Ahmiyat</span>
+            <h3 class="story-card__title">Tumhare jaisa koi mujhe nahi samajhta.</h3>
+            <p class="story-card__body">
+              Raat ke 2 baje ki random baaton se le kar bina bole ek doosre ko samajhne tak — hamari
+              jagah koi aur nahi le sakta.
+            </p>
+            <div class="story-card__footer">Chapter 04 &mdash; Bond</div>
+          </article>
+
+          <article class="story-card" data-category="promise">
+            <span class="story-card__pill">Aage Ka Vaada</span>
+            <h3 class="story-card__title">Hamesha ego se upar tum.</h3>
+            <p class="story-card__body">
+              Agli baar jab baat bigdegi, main rukunga, saans lunga, aur khud se poochunga: "Abhi
+              tumhe samajhna zaroori hai, behes jeetna nahi."
+            </p>
+            <div class="story-card__footer">Chapter 05 &mdash; Vaada</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. INTERACTIVE RESPONSE SECTION & FOOTER
+         ===================================================================== -->
+    <section class="section reply" id="reply" aria-labelledby="reply-title">
+      <div class="container reply__grid">
+        <div class="reply__intro">
+          <span class="section__eyebrow">03 / Ab Tumhari Baari</span>
+          <h2 class="section__title" id="reply-title">
+            Jo dil mein hai, bilkul sach batao.
+          </h2>
+          <p class="section__lead">
+            Chahe gussa nikaalna ho, thoda space chahiye ho, ya bolna ho ki theek hai — har ek shabd
+            mere liye important hai. Koi pressure nahi hai.
+          </p>
+
+          <ul class="reply__promises">
+            <li>Main bina defensive hue tumhari har baat padhunga.</li>
+            <li>Tumhe jitna time ya space chahiye, main poori izzat karunga.</li>
+            <li>Tumne ye page khol kar padha, mere liye wahi bahut badi baat hai.</li>
+          </ul>
+        </div>
+
+        <div class="reply__form-wrap">
+          <form class="apology-form" id="apology-form" novalidate>
+            <!-- Mood / Readiness Selector -->
+            <fieldset class="mood-fieldset">
+              <legend class="mood-fieldset__legend">Abhi tumhara mood kaisa hai?</legend>
+              <div class="mood-pills" role="radiogroup" aria-label="Abhi ki feeling">
+                <label class="mood-pill">
+                  <input type="radio" name="mood" value="Abhi hurt hoon, thoda space chahiye" />
+                  <span>Abhi hurt hoon, space chahiye</span>
+                </label>
+                <label class="mood-pill">
+                  <input type="radio" name="mood" value="Baat karne ke liye ready hoon" checked />
+                  <span>Baat karne ke liye ready hoon</span>
+                </label>
+                <label class="mood-pill">
+                  <input type="radio" name="mood" value="Maaf kiya, par fir mat karna" />
+                  <span>Maaf kiya (fir mat karna)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Floating Label: Name -->
+            <div class="form-field">
+              <input
+                type="text"
+                id="sender-name"
+                name="name"
+                class="form-field__input"
+                placeholder=" "
+                required
+                autocomplete="given-name"
+              />
+              <label for="sender-name" class="form-field__label">Tumhara Naam ya Nickname</label>
+              <span class="form-field__error" id="error-name" aria-live="polite"></span>
+            </div>
+
+            <!-- Floating Label: Message -->
+            <div class="form-field form-field--textarea">
+              <textarea
+                id="sender-message"
+                name="message"
+                rows="4"
+                class="form-field__input form-field__input--textarea"
+                placeholder=" "
+                required
+                minlength="4"
+              ></textarea>
+              <label for="sender-message" class="form-field__label">
+                Jo bhi mann mein hai, likh do...
+              </label>
+              <span class="form-field__error" id="error-message" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full magnetic-btn" data-magnetic>
+              <span class="magnetic-btn__inner">
+                <span>Apna Sacha Note Bhejo</span>
+              </span>
+            </button>
+          </form>
+
+          <!-- Form Success Confirmation -->
+          <div class="form-success" id="form-success" hidden aria-live="polite">
+            <div class="form-success__icon" aria-hidden="true">&#10084;</div>
+            <h3 class="form-success__title">Sach bolne ke liye dil se thank you.</h3>
+            <p class="form-success__text" id="form-success-summary"></p>
+            <div class="form-success__actions">
+              <button type="button" class="btn btn--primary" id="copy-note-btn">
+                Note Copy Karo (Chat Par Bhejne Ke Liye)
+              </button>
+              <button type="button" class="btn btn--ghost" id="edit-note-btn">
+                Note Edit Karo
+              </button>
+            </div>
+            <span class="copy-toast" id="copy-toast" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. FINAL PERSONAL NOTE & BIG WHATSAPP PLEADING FACE
+         ===================================================================== -->
+    <section class="section finale" id="final-apology" aria-labelledby="finale-title">
+      <div class="container">
+        <div class="finale__card">
+          <div class="finale__glow" aria-hidden="true"></div>
+
+          <!-- Big WhatsApp-Style Pleading Face (🥺) -->
+          <div class="pleading-wrap" role="img" aria-label="Big WhatsApp pleading face emoji">
+            <svg
+              class="pleading-face"
+              viewBox="0 0 128 128"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <radialGradient id="wa-face-grad" cx="50%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#FFE770" />
+                  <stop offset="58%" stop-color="#FFCA28" />
+                  <stop offset="100%" stop-color="#F59E0B" />
+                </radialGradient>
+                <radialGradient id="wa-cheek-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FB7185" stop-opacity="0.58" />
+                  <stop offset="100%" stop-color="#FB7185" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="wa-eye-gloss" cx="40%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#3B2516" />
+                  <stop offset="70%" stop-color="#1E1008" />
+                  <stop offset="100%" stop-color="#0D0603" />
+                </radialGradient>
+              </defs>
+
+              <!-- Face Base -->
+              <circle cx="64" cy="64" r="58" fill="url(#wa-face-grad)" />
+              <ellipse cx="64" cy="24" rx="34" ry="13" fill="#FFF7C2" opacity="0.35" />
+
+              <!-- Soft Rosy Cheeks -->
+              <ellipse cx="26" cy="77" rx="14" ry="9" fill="url(#wa-cheek-grad)" />
+              <ellipse cx="102" cy="77" rx="14" ry="9" fill="url(#wa-cheek-grad)" />
+
+              <!-- Upturned Pleading Eyebrows -->
+              <path
+                d="M23 44 C30 43, 39 39, 46 31"
+                fill="none"
+                stroke="#5C3412"
+                stroke-width="4.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M105 44 C98 43, 89 39, 82 31"
+                fill="none"
+                stroke="#5C3412"
+                stroke-width="4.5"
+                stroke-linecap="round"
+              />
+
+              <!-- Big Watery Pleading Eyes -->
+              <ellipse cx="42" cy="61" rx="15" ry="17" fill="url(#wa-eye-gloss)" />
+              <ellipse cx="86" cy="61" rx="15" ry="17" fill="url(#wa-eye-gloss)" />
+
+              <!-- Glossy Eye Highlights (Left Eye) -->
+              <circle cx="37" cy="53" r="6" fill="#FFFFFF" />
+              <circle cx="47" cy="66" r="3" fill="#FFFFFF" opacity="0.92" />
+              <circle cx="35" cy="66" r="1.6" fill="#FFFFFF" opacity="0.7" />
+              <ellipse cx="42" cy="74" rx="7.5" ry="2.4" fill="#A5F3FC" opacity="0.45" />
+
+              <!-- Glossy Eye Highlights (Right Eye) -->
+              <circle cx="81" cy="53" r="6" fill="#FFFFFF" />
+              <circle cx="91" cy="66" r="3" fill="#FFFFFF" opacity="0.92" />
+              <circle cx="79" cy="66" r="1.6" fill="#FFFFFF" opacity="0.7" />
+              <ellipse cx="86" cy="74" rx="7.5" ry="2.4" fill="#A5F3FC" opacity="0.45" />
+
+              <!-- Quivering Pleading Mouth -->
+              <path
+                d="M50 96 C54 89, 74 89, 78 96"
+                fill="none"
+                stroke="#5C3412"
+                stroke-width="4.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <span class="section__eyebrow finale__eyebrow">Dil Se Aakhri Baat</span>
+          <h2 class="finale__title" id="finale-title">
+            I am really sorry, <span class="text-gradient">Anjali, Moti, CutiePie.</span>
+          </h2>
+
+          <p class="finale__message">
+            I am really sorry, Anjali, Moti, CutiePie. Mujhe pata hai meri baaton ya harkaton se
+            tumhara dil dukha hai, aur sach kahun toh tumhe hurt karke mujhe khud bilkul sukoon
+            nahi mil raha. Tum mere liye sab kuch ho, aur main kabhi nahi chahta ki meri wajah se
+            tumhari aankhon mein aansu aayein, tumhare cehere me udasi ho ya humare beech dooriyan
+            aayein. Meri galti thi. <strong>I love you so much.</strong>
+          </p>
+
+          <div class="finale__signoff">
+            <span>Sirf tumhara &mdash; bina kisi ego ke</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">
+        Zero ego ke saath banaya gaya &mdash; sirf tumhare liye.
+      </p>
+      <div class="site-footer__links">
+        <button type="button" class="site-footer__action" id="footer-replay-btn">
+          "EGO" Ko Firse Tootte Dekho
+        </button>
+        <a href="#hero" class="site-footer__action" data-scroll-to="#hero">
+          Upar Jaao &uarr;
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       CDN LIBRARIES: Lenis, GSAP & ScrollTrigger
+       ======================================================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- Modular Application & Motion Scripts -->
+  <script src="js/animations.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
